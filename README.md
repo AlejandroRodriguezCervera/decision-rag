@@ -92,7 +92,8 @@ llama-server -hf LiquidAI/d1-2B-GGUF:Q8_0 -c 8192 -b 8192 -ub 8192 -np 1
 decision-rag run --model d1-2b --task pointwise --corpus boe
 ```
 
-Runs are resumable and store one JSON line per question in `results/raw/`. For Gemini, set
+Runs are resumable and store one JSON line per question in `results/raw/`. Scores measured on a
+4-core CPU are kept apart in `results/raw_cpu/`, so latencies from different machines never mix. For Gemini, set
 `GEMINI_API_KEY` and use `--model gemini-decision-2`; send only public text through a free-tier key.
 
 ## Structure
